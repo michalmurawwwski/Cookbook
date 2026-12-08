@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cookbook</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header" id="site-header"></header>
+
+  <!--
+    This one page does three things, depending on the address:
+      recipe.html?id=pierogi          shows the recipe
+      recipe.html?id=pierogi&edit=1   edits it right on the page
+      recipe.html?new=1               starts a new recipe
+  -->
+  <div id="page"></div>
+
+  <script src="js/sample-data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/recipe.js"></script>
+  <script src="js/editor.js"></script>
+  <script src="js/recipe-start.js"></script>
+</body>
+</html>

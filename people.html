@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Everyone · Cookbook</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header" id="site-header"></header>
+
+  <main class="home" style="padding-top: 56px">
+    <h1>Everyone</h1>
+    <div class="row-list" id="people"></div>
+  </main>
+
+  <script src="js/sample-data.js"></script>
+  <script src="js/store.js"></script>
+  <script>
+    // This page is short, so its code lives right here.
+    // It lists every person from A to Z.
+    renderHeader();
+    const data = loadData();
+    const people = data.people.slice().sort(function (a, b) { return a.name.localeCompare(b.name); });
+    let html = "";
+    for (const person of people) {
+      html +=
+        '<a class="row" href="profile.html?id=' + encodeURIComponent(person.id) + '">' +
+          initialHtml(person) +
+          '<span class="row-name">' + escapeHtml(person.name) + '</span>' +
+          ICONS.chevron +
+        '</a>';
+    }
+    document.getElementById("people").innerHTML = html;
+  </script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cookbook</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- The top bar. store.js fills it in. -->
+  <header class="site-header" id="site-header"></header>
+
+  <main class="home">
+    <h1>Whose recipes?</h1>
+
+    <label class="search-box">
+      <!-- icon is added by home.js -->
+      <span id="search-icon"></span>
+      <input type="search" id="search" placeholder="Search" aria-label="Search" autocomplete="off">
+    </label>
+    <span class="muted" style="font-size: 14px">Or paste a link someone sent you.</span>
+
+    <!-- Shown while typing in Search -->
+    <div id="results" class="home-section" hidden></div>
+
+    <!-- Shown when Search is empty -->
+    <div id="start" class="home-section">
+      <div id="recent"></div>
+      <a class="see-everyone" href="people.html">See everyone</a>
+    </div>
+  </main>
+
+  <!-- The order matters: sample data, then helpers, then this page's code. -->
+  <script src="js/sample-data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

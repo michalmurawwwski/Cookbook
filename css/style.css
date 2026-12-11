@@ -362,3 +362,23 @@ img, video { display: block; max-width: 100%; }
   .step-media, .step.place-below .step-media { width: 100%; margin-left: 0; order: 3 !important; }
   .thumb { width: 88px; height: 66px; }
 }
+
+/* ---------- Installed as a phone app ---------- */
+
+/*
+  When the cookbook is opened from its icon on a phone, it fills the whole
+  screen, up under the clock and the camera notch. env(safe-area-inset-...)
+  is how much room the phone needs there (0 on a computer), so the header
+  and the save bar move down just enough to stay readable.
+*/
+.site-header {
+  box-sizing: content-box;
+  padding-top: env(safe-area-inset-top);
+}
+.save-bar { top: env(safe-area-inset-top); }
+body { padding-bottom: env(safe-area-inset-bottom); }
+
+@media (max-width: 800px) {
+  .home { padding-top: 40px; }
+  .save-bar { flex-wrap: wrap; }
+}

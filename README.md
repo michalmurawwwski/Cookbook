@@ -43,7 +43,56 @@ order: first the data, then the helpers, then that page's own code.
 - Pictures are shrunk before saving, because browser storage is small (about 5 MB).
   Videos stay as files in the `media` folder.
 
+## On your phone (as an app)
+
+The cookbook can be installed on a phone with its own icon, and it opens
+even without internet. For that it has to be online at a real `https://`
+address. GitHub Pages does this for free, straight from this repository.
+
+**Once, on your computer: turn on GitHub Pages**
+
+1. Open the repository on github.com and click **Settings**.
+2. In the left menu click **Pages**.
+3. Under "Build and deployment", set Source to **Deploy from a branch**,
+   Branch to **main**, folder **/ (root)**, and press **Save**.
+4. Wait a minute or two, then refresh. The page shows the address, which will be
+   https://michalmurawwwski.github.io/cookbook/
+
+**iPhone**
+
+1. Open that address in **Safari** (it has to be Safari).
+2. Tap the **Share** button (the square with an arrow pointing up).
+3. Scroll down and tap **Add to Home Screen**, then **Add**.
+
+**Android**
+
+1. Open that address in **Chrome**.
+2. Tap the **⋮** menu at the top right.
+3. Tap **Install app** (on some phones it says **Add to Home screen**), then **Install**.
+
+The Cookbook icon is now on your home screen. Open it once while online;
+after that it works offline too.
+
+**Files that make it an app**
+
+```
+manifest.webmanifest  the app's name, icon and colours
+icons/                the app icon in the sizes phones ask for (icon.svg is the original)
+sw.js                 the service worker: saves the files so the app works offline
+js/app.js             starts sw.js (every page loads it)
+```
+
+When you change any file, also change `CACHE_NAME` in `sw.js`
+(`cookbook-v1` to `cookbook-v2`, and so on) so phones pick up the new version.
+
+**Good to know**
+
+- The phone keeps its own copy of the recipes, just like a second browser does.
+  Recipes you add on your computer don't appear on the phone, and the other way
+  round. Sharing between devices and friends needs a server, which is the next step.
+- Videos only play if the file is in the `media` folder of the repository.
+
 ## Later
 
-- Put it online so links work for friends
-- A phone version
+- A server, so recipes are the same everywhere and links work for friends
+- A proper phone layout

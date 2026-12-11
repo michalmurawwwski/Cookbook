@@ -56,7 +56,7 @@ address. GitHub Pages does this for free, straight from this repository.
 3. Under "Build and deployment", set Source to **Deploy from a branch**,
    Branch to **main**, folder **/ (root)**, and press **Save**.
 4. Wait a minute or two, then refresh. The page shows the address, which will be
-   https://michalmurawwwski.github.io/cookbook/
+   https://michalmurawwwski.github.io/Cookbook/
 
 **iPhone**
 
